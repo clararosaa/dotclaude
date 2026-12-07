@@ -166,7 +166,10 @@ apply to one repository belong in that repository's project memory.
 - Delete the head branch of every PR a session merges, on GitHub and in the local checkout:
   `gh pr merge` gets `--delete-branch`. A local branch the merge leaves behind, such as when it
   ran with `--repo` outside the checkout, goes with `git branch -D` once the PR shows as merged,
-  and the reply names its last hash, so `git branch <name> <hash>` brings it back.
+  and the reply names its last hash, so `git branch <name> <hash>` brings it back. Before that
+  merge, every open PR whose base is the head branch, as `gh pr list --base <branch>` lists them,
+  moves to the merged PR's base with `gh pr edit <n> --base <base>`: a branch deleted through the
+  API closes the PRs based on it instead of moving them.
 - Never post a comment, a review thread reply, a review or an issue comment on GitHub: every
   word posted goes out under the user's name, and the user writes those. A review finding is
   answered by the commit that fixes it, and the reply to the user lists, per thread, what
